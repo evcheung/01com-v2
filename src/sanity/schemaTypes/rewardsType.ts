@@ -4,6 +4,14 @@ export const rewardsType = defineType({
     name: "reviews-awards",
     title: "Reviews / Awards",
     type: "document",
+    preview: {
+        select: { title: "description", subtitle: "date", media: "image" },
+    },
+    orderings: [{
+        title: "Date, newest first",
+        name: "dateDesc",
+        by: [{ field: "date", direction: "desc" }],
+    }],
     fields: [
         defineField({
             name: "image",

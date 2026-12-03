@@ -4,6 +4,7 @@ export const releasesType = defineType({
   name: "press-releases",
   title: "Press Releases",
   type: "document",
+  preview: { select: { title: "description", subtitle: "date" } },
   fields: [
     defineField({
       name: "date",

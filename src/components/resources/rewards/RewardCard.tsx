@@ -21,7 +21,7 @@ export const RewardCard = ({ date, description, image, link, imageAltText }: Rew
         />
       </div>
       <p className="text-steel-gray text-[13px] leading-[20px] mb-3">
-        {new Date(date).toDateString()}
+        {new Date(`${date}T00:00:00`).toDateString()}
       </p>
       <p className="text-[#2b2f38] text-[14px] leading-[22px] font-normal mb-5 flex-1">
         {description}

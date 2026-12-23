@@ -82,6 +82,38 @@ export default async function PostBlogPage({
           {post.summary && <p><strong>{post.summary}</strong></p>}
           {post.body && <PortableText value={post.body} />}
         </div>
+        {(post.previousPost || post.nextPost) && (
+          <nav aria-label="Blog post navigation" className="mt-14 grid gap-6 border-t border-[#d7dce2] pt-8 sm:grid-cols-2">
+            {post.previousPost && (
+              <Link
+                href={`/resources/blog/${post.previousPost.slug}`}
+                rel="prev"
+                className="group max-w-sm text-left"
+              >
+                <span className="block text-[0.75rem] font-medium uppercase tracking-[0.12em] text-quantum-blue">
+                  ← Previous post
+                </span>
+                <span className="mt-2 block text-[1.05rem] font-medium leading-snug text-[#2b2f38] group-hover:underline">
+                  {post.previousPost.title}
+                </span>
+              </Link>
+            )}
+            {post.nextPost && (
+              <Link
+                href={`/resources/blog/${post.nextPost.slug}`}
+                rel="next"
+                className="group max-w-sm text-right sm:col-start-2 sm:justify-self-end"
+              >
+                <span className="block text-[0.75rem] font-medium uppercase tracking-[0.12em] text-quantum-blue">
+                  Next post →
+                </span>
+                <span className="mt-2 block text-[1.05rem] font-medium leading-snug text-[#2b2f38] group-hover:underline">
+                  {post.nextPost.title}
+                </span>
+              </Link>
+            )}
+          </nav>
+        )}
       </article>
     </section>
   );

@@ -1,9 +1,34 @@
 import { PortableText } from "@portabletext/react";
+import localFont from "next/font/local";
 import Link from "next/link";
 import Image from "next/image";
 import { fetchSanity } from "@/sanity/lib/client";
 import { BLOG_QUERY, BLOG_SLUGS_QUERY } from "@/sanity/lib/queries";
 import { notFound } from "next/navigation";
+import styles from "./post.module.css";
+
+const inter = localFont({
+  src: "./fonts/inter/Inter-VariableFont_slnt,wght.woff2",
+  weight: "300 900",
+  style: "normal",
+  display: "fallback",
+  variable: "--font-blog-inter",
+  adjustFontFallback: false,
+  fallback: ["sans-serif"],
+});
+
+const cardo = localFont({
+  src: [
+    { path: "./fonts/cardo/cardo_normal_400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/cardo/cardo_normal_700.woff2", weight: "700", style: "normal" },
+    { path: "./fonts/cardo/cardo_italic_400.woff2", weight: "400", style: "italic" },
+  ],
+  display: "fallback",
+  variable: "--font-blog-cardo",
+  adjustFontFallback: false,
+  fallback: ["serif"],
+  preload: false,
+});
 
 const EMPTY_BLOG_STATIC_SLUG = "__no-blog__";
 
@@ -32,7 +57,7 @@ export default async function PostBlogPage({
 
   return (
     <section className="bg-[#f5f6f8] py-16 min-h-screen">
-      <div className="max-w-[860px] mx-auto px-6 md:px-[95px]">
+      <article className={`${styles.post} ${inter.variable} ${cardo.variable} max-w-[860px] mx-auto px-6 md:px-[95px]`}>
         <Link
           href="/resources/blog"
           className="text-quantum-blue text-[12px] font-semibold uppercase tracking-[0.12em] hover:underline mb-10 inline-block"
@@ -51,19 +76,13 @@ export default async function PostBlogPage({
             />
           </div>
         )}
-        <p className="text-steel-gray text-[13px] mb-4">{new Date(post.publishedAt).toDateString()}</p>
-        <h1 className="text-[#2b2f38] text-[28px] md:text-[36px] font-semibold leading-tight mb-8">
-          {post.title}
-        </h1>
-        <p className="text-steel-gray text-[15px] leading-[24px] mb-8 border-l-4 border-quantum-blue pl-4">
-          {post.summary}
-        </p>
-        {post.body && (
-          <div className="prose prose-slate max-w-none text-[15px] leading-[26px] text-gray-800">
-            <PortableText value={post.body} />
-          </div>
-        )}
-      </div>
+        <p className={`${styles.date} mb-4`}>{new Date(post.publishedAt).toDateString()}</p>
+        <h1 className={`${styles.title} mb-8`}>{post.title}</h1>
+        <div className={styles.content}>
+          {post.summary && <p><strong>{post.summary}</strong></p>}
+          {post.body && <PortableText value={post.body} />}
+        </div>
+      </article>
     </section>
   );
 }

@@ -1,9 +1,34 @@
 import { PortableText } from "@portabletext/react";
+import localFont from "next/font/local";
 import Link from "next/link";
 import Image from "next/image";
 import { fetchSanity } from "@/sanity/lib/client";
 import { BLOG_QUERY } from "@/sanity/lib/queries";
 import { notFound } from "next/navigation";
+import styles from "./post.module.css";
+
+const inter = localFont({
+  src: "./fonts/inter/Inter-VariableFont_slnt,wght.woff2",
+  weight: "300 900",
+  style: "normal",
+  display: "fallback",
+  variable: "--font-blog-inter",
+  adjustFontFallback: false,
+  fallback: ["sans-serif"],
+});
+
+const cardo = localFont({
+  src: [
+    { path: "./fonts/cardo/cardo_normal_400.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/cardo/cardo_normal_700.woff2", weight: "700", style: "normal" },
+    { path: "./fonts/cardo/cardo_italic_400.woff2", weight: "400", style: "italic" },
+  ],
+  display: "fallback",
+  variable: "--font-blog-cardo",
+  adjustFontFallback: false,
+  fallback: ["serif"],
+  preload: false,
+});
 
 export default async function PostBlogPage({
   params,
@@ -18,7 +43,7 @@ export default async function PostBlogPage({
 
   return (
     <section className="bg-[#f5f6f8] py-16 min-h-screen">
-      <div className="max-w-[860px] mx-auto px-6 md:px-[95px]">
+      <article className={`${styles.post} ${inter.variable} ${cardo.variable} max-w-[860px] mx-auto px-6 md:px-[95px]`}>
         <Link
           href="/resources/blog"
           className="text-quantum-blue text-[12px] font-semibold uppercase tracking-[0.12em] hover:underline mb-10 inline-block"
@@ -37,51 +62,45 @@ export default async function PostBlogPage({
             />
           </div>
         )}
-        <p className="text-steel-gray text-[0.9rem] mb-4">{new Date(post.publishedAt).toDateString()}</p>
-        <h1 className="blog-post-title text-[#2b2f38] font-semibold mb-8">
-          {post.title}
-        </h1>
-        <p className="text-[#171717] text-[1.05rem] font-bold leading-[1.55] mb-8">
-          {post.summary}
-        </p>
-        {post.body && (
-          <div className="blog-article-content max-w-none text-gray-800">
-            <PortableText value={post.body} />
-          </div>
-        )}
+        <p className={`${styles.date} mb-4`}>{new Date(post.publishedAt).toDateString()}</p>
+        <h1 className={`${styles.title} mb-8`}>{post.title}</h1>
+        <div className={styles.content}>
+          {post.summary && <p><strong>{post.summary}</strong></p>}
+          {post.body && <PortableText value={post.body} />}
+        </div>
         {(post.previousPost || post.nextPost) && (
-          <nav aria-label="Blog post navigation" className="mt-14 border-t border-[#d7dce2] pt-8">
-            <div className="grid gap-6 sm:grid-cols-2">
-              {post.previousPost && (
-                <Link
-                  href={`/resources/blog/${post.previousPost.slug}`}
-                  className="group max-w-sm text-left"
-                >
-                  <span className="block text-[0.75rem] font-medium uppercase tracking-[0.12em] text-quantum-blue">
-                    ← Previous post
-                  </span>
-                  <span className="mt-2 block text-[1.05rem] font-medium leading-snug text-[#2b2f38] group-hover:underline">
-                    {post.previousPost.title}
-                  </span>
-                </Link>
-              )}
-              {post.nextPost && (
-                <Link
-                  href={`/resources/blog/${post.nextPost.slug}`}
-                  className={`group max-w-sm text-right sm:justify-self-end ${post.previousPost ? "" : "sm:col-start-2"}`}
-                >
-                  <span className="block text-[0.75rem] font-medium uppercase tracking-[0.12em] text-quantum-blue">
-                    Next post →
-                  </span>
-                  <span className="mt-2 block text-[1.05rem] font-medium leading-snug text-[#2b2f38] group-hover:underline">
-                    {post.nextPost.title}
-                  </span>
-                </Link>
-              )}
-            </div>
+          <nav aria-label="Blog post navigation" className="mt-14 grid gap-6 border-t border-[#d7dce2] pt-8 sm:grid-cols-2">
+            {post.previousPost && (
+              <Link
+                href={`/resources/blog/${post.previousPost.slug}`}
+                rel="prev"
+                className="group max-w-sm text-left"
+              >
+                <span className="block text-[0.75rem] font-medium uppercase tracking-[0.12em] text-quantum-blue">
+                  ← Previous post
+                </span>
+                <span className="mt-2 block text-[1.05rem] font-medium leading-snug text-[#2b2f38] group-hover:underline">
+                  {post.previousPost.title}
+                </span>
+              </Link>
+            )}
+            {post.nextPost && (
+              <Link
+                href={`/resources/blog/${post.nextPost.slug}`}
+                rel="next"
+                className="group max-w-sm text-right sm:col-start-2 sm:justify-self-end"
+              >
+                <span className="block text-[0.75rem] font-medium uppercase tracking-[0.12em] text-quantum-blue">
+                  Next post →
+                </span>
+                <span className="mt-2 block text-[1.05rem] font-medium leading-snug text-[#2b2f38] group-hover:underline">
+                  {post.nextPost.title}
+                </span>
+              </Link>
+            )}
           </nav>
         )}
-      </div>
+      </article>
     </section>
   );
 }

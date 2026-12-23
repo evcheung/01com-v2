@@ -12,11 +12,17 @@ export const BLOG_QUERY = defineQuery(`*[_type == "blogPost" && slug.current == 
   body,
   "mainImage": mainImage.asset->url,
   "mainImageAlt": mainImage.alt,
-  "previousPost": *[_type == "blogPost" && defined(slug.current) && publishedAt < ^.publishedAt] | order(publishedAt desc)[0] {
+  "previousPost": *[
+    _type == "blogPost" && defined(slug.current) && slug.current != "" &&
+    (publishedAt < ^.publishedAt || (publishedAt == ^.publishedAt && _id > ^._id))
+  ] | order(publishedAt desc, _id asc)[0] {
     title,
     "slug": slug.current
   },
-  "nextPost": *[_type == "blogPost" && defined(slug.current) && publishedAt > ^.publishedAt] | order(publishedAt asc)[0] {
+  "nextPost": *[
+    _type == "blogPost" && defined(slug.current) && slug.current != "" &&
+    (publishedAt > ^.publishedAt || (publishedAt == ^.publishedAt && _id < ^._id))
+  ] | order(publishedAt asc, _id desc)[0] {
     title,
     "slug": slug.current
   }

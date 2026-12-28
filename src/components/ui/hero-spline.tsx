@@ -50,9 +50,8 @@ export const HeroSpline = () => {
     const app = new Application(canvas, {
       renderMode: "continuous",
       // WebGPU freezes this scene's scrolling text in Spline 2.0.259.
-      renderer: "webgl",
+      // renderer: "webgl",
     });
-    appRef.current = app;
 
     const resumeScene = () => {
       const currentApp = appRef.current;
@@ -66,7 +65,11 @@ export const HeroSpline = () => {
     };
 
     const animateSyntheticPointer = () => {
-      if (document.visibilityState === "visible" && !document.hasFocus()) {
+      if (disposed) {
+        return;
+      }
+
+      if (document.visibilityState === "visible") {
         if (!syntheticPointerActive) {
           syntheticPointerActive = true;
           dispatchSplinePointerEvent(window, "pointerenter", canvas);
@@ -87,8 +90,10 @@ export const HeroSpline = () => {
       .load(HERO_SCENE_URL)
       .then(() => {
         if (!disposed) {
+          appRef.current = app;
           app.setGlobalEvents(true);
           resumeScene();
+          pointerAnimationFrame = window.requestAnimationFrame(animateSyntheticPointer);
         }
       })
       .catch((error) => {
@@ -100,7 +105,6 @@ export const HeroSpline = () => {
     document.addEventListener("visibilitychange", resumeScene);
     window.addEventListener("focus", resumeScene);
     window.addEventListener("pageshow", resumeScene);
-    pointerAnimationFrame = window.requestAnimationFrame(animateSyntheticPointer);
 
     return () => {
       disposed = true;

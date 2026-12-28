@@ -79,7 +79,9 @@ export default function Home() {
     <main>
       {/* ── Hero ───────────────────────────────────────────────── */}
       <section className="relative min-h-[704px] bg-black overflow-hidden">
-        <HeroSpline />
+        <div className="absolute inset-0 z-0">
+          <HeroSpline />
+        </div>
         <div className="relative z-10 max-w-[1512px] mx-auto px-6 md:px-[95px] pt-[80px] md:pt-[155px] pb-12 md:pb-24">
           <p className="text-white text-[18px] md:text-[30px] font-medium leading-none mb-3">
             Solutions for the
@@ -155,7 +157,7 @@ export default function Home() {
           <div className="flex gap-12 items-start">
             {/* Side bracket + icon — hidden on mobile */}
             <div className="hidden md:flex flex-col items-center flex-none gap-12">
-              
+
               <Image
                 alt=""
                 src="/home_assets/bracket_bottom.svg"
@@ -165,7 +167,7 @@ export default function Home() {
                 width={60}
                 height={60}
               />
-               
+
               {/* Linea vertical */}
               {/* Logo circular */}
               <Image
@@ -177,7 +179,7 @@ export default function Home() {
                 height={74}
               />
 
-               
+
               <Image
                 alt=""
                 src="/home_assets/bracket_bottom.svg"
@@ -233,7 +235,7 @@ export default function Home() {
                   <h3 className="text-[#71bfff] text-[16px] md:text-[18px] font-semibold uppercase leading-[20px] mb-4">
                     {title}
                   </h3>
-                  
+
                   <Image
                     width={100}
                     height={100}

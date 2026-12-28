@@ -50,7 +50,7 @@ export const HeroSpline = () => {
     const app = new Application(canvas, {
       renderMode: "continuous",
       // WebGPU freezes this scene's scrolling text in Spline 2.0.259.
-      renderer: "webgl",
+      // renderer: "webgl",
     });
     appRef.current = app;
 

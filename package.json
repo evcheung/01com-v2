@@ -17,7 +17,7 @@
     "@sanity/preview-url-secret": "^4.0.6",
     "@sanity/vision": "^5.26.0",
     "@splinetool/react-spline": "^4.1.0",
-    "@splinetool/runtime": "^1.12.92",
+    "@splinetool/runtime": "2.0.259",
     "lottie-react": "^2.4.1",
     "next": "16.3.4",
     "next-sanity": "^12.4.5",

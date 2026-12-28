@@ -47,7 +47,11 @@ export const HeroSpline = () => {
     let disposed = false;
     let syntheticPointerActive = false;
     let pointerAnimationFrame = 0;
-    const app = new Application(canvas, { renderMode: "continuous" });
+    const app = new Application(canvas, {
+      renderMode: "continuous",
+      // WebGPU freezes this scene's scrolling text in Spline 2.0.259.
+      renderer: "webgl",
+    });
     appRef.current = app;
 
     const resumeScene = () => {

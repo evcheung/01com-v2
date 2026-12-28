@@ -2954,10 +2954,10 @@
     react-merge-refs "2.1.1"
     thumbhash "0.1.1"
 
-"@splinetool/runtime@*", "@splinetool/runtime@^1.12.92":
-  version "1.12.95"
-  resolved "https://registry.npmjs.org/@splinetool/runtime/-/runtime-1.12.95.tgz"
-  integrity sha512-Mzm8uKnWKbq1sQ7HkjeF9On6CBZVjtwSnBahvXD6pbQuhXjlhQO+h6kcskK3Lap5KisZOjiU7M5M6DCWP7e/Nw==
+"@splinetool/runtime@*", "@splinetool/runtime@2.0.259":
+  version "2.0.259"
+  resolved "https://registry.npmjs.org/@splinetool/runtime/-/runtime-2.0.259.tgz"
+  integrity sha512-aFemuRXx/kpiEhCaN1psQM74F/BTJ65EVpcoTK66vmYBvn9j37Rek0PY38SoHhZdu3ZIDoE17OX4lx+A0g44AA==
   dependencies:
     on-change "4.0.0"
     semver-compare "1.0.0"
